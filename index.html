@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="El mundo del entretenimiento coreano - Doramas, actores y plataformas" />
+        <meta name="author" content="Ana Milena Gómez Vargas" />
+        <title>Mundo del Entretenimiento Coreano</title>
+        <!-- Favicon -->
+        <link rel="icon" type="image/x-icon" href="https://static.vecteezy.com/system/resources/previews/024/274/546/non_2x/icon-korean-drama-films-south-korea-elements-icons-in-filled-line-style-good-for-prints-posters-logo-advertisement-infographics-etc-vector.jpg" />
+        <!-- Font Awesome icons -->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts - combinación elegante -->
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+        <!-- Bootstrap core CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+        
+        <style>
+
+            /* ===== ESTILOS PERSONALIZADOS CON TEMA ROSA ===== */
+            :root {
+                --doramas-pink: rgb(252, 37, 148);
+                --doramas-light-pink: rgb(253, 187, 221);
+                --doramas-dark-pink: rgb(200, 30, 120);
+            }
+            
+            body {
+                font-family: 'Noto Serif KR', 'Times New Roman', serif;
+                background-color: var(--doramas-light-pink);
+                padding-top: 76px;
+            }
+            
+            /* ===== NAVBAR PERSONALIZADA ===== */
+            #mainNav {
+                background-color: var(--doramas-pink) !important;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                border-bottom: 3px solid white;
+            }
+            
+            #mainNav .navbar-brand img {
+                height: 50px;
+                width: auto;
+                border-radius: 10px;
+                border: 2px solid white;
+            }
+            
+            #mainNav .navbar-nav .nav-item .nav-link {
+                color: white !important;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                padding: 1.5rem 1rem !important;
+                transition: all 0.3s;
+            }
+            
+            #mainNav .navbar-nav .nav-item .nav-link:hover {
+                color: white !important;
+                background-color: var(--doramas-dark-pink);
+                border-radius: 5px;
+            }
+            
+            /* ===== MASTHEAD  ===== */
+            .masthead {
+                padding-top: 10rem;
+                padding-bottom: 7rem;
+                text-align: center;
+                color: #fff;
+                background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPhPeoSq1YY3hgX9TPKGq32oCeLVwo7nSmjw&s');
+                background-repeat: no-repeat;
+                background-attachment: scroll;
+                background-position: center center;
+                background-size: cover;
+                position: relative;
+            }
+            
+            .masthead::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(135deg, rgba(252,37,148,0.7), rgba(200,30,120,0.7));
+                z-index: 1;
+            }
+            
+            .masthead .container {
+                position: relative;
+                z-index: 2;
+            }
+            
+            .masthead-subheading {
+                font-size: 1.8rem;
+                font-weight: 300;
+                margin-bottom: 1rem;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            }
+            
+            .masthead-heading {
+                font-size: 3.5rem;
+                font-weight: 700;
+                margin-bottom: 2rem;
+                text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            }
+            
+            /* ===== SECCIONES ===== */
+            .page-section {
+                padding: 4rem 0;
+            }
+            
+            .section-heading {
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: var(--doramas-pink);
+                margin-bottom: 1rem;
+                position: relative;
+                display: inline-block;
+            }
+            
+            .section-heading::after {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: var(--doramas-pink);
+                border-radius: 2px;
+            }
+            
+            .section-subheading {
+                font-size: 1.2rem;
+                color: #666;
+                margin-bottom: 3rem;
+            }
+            
+            /* ===== TARJETAS DE SERVICIOS ===== */
+            .service-card {
+                background: white;
+                padding: 2rem;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                transition: transform 0.3s;
+                height: 100%;
+                border: 3px solid var(--doramas-pink);
+            }
+            
+            .service-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 40px rgba(252,37,148,0.2);
+            }
+            
+            .service-icon {
+                color: var(--doramas-pink);
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+            
+            /* ===== TABLA DE DORAMAS ===== */
+            .table-doramas {
+                background: white;
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+                border: 4px solid var(--doramas-pink);
+            }
+            
+            .table-doramas th {
+                background-color: var(--doramas-pink);
+                color: white;
+                font-weight: 700;
+                padding: 18px;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                border: 2px solid white;
+            }
+            
+            .table-doramas td {
+                padding: 15px;
+                border: 2px solid var(--doramas-pink);
+                vertical-align: middle;
+            }
+            
+            .table-doramas tr:hover {
+                background-color: var(--doramas-light-pink);
+            }
+            
+            /* ===== LISTAS DE ACTORES Y GÉNEROS ===== */
+            .lista-moderna {
+                background: white;
+                border-radius: 15px;
+                padding: 2rem;
+                border: 3px solid var(--doramas-pink);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+            
+            .lista-moderna li {
+                padding: 10px 15px;
+                margin-bottom: 8px;
+                background: rgba(252,37,148,0.05);
+                border-left: 5px solid var(--doramas-pink);
+                border-radius: 5px;
+                list-style: none;
+            }
+            
+            /* ===== FOOTER ===== */
+            footer {
+                background: var(--doramas-pink);
+                color: white;
+                padding: 3rem 0;
+                margin-top: 4rem;
+                border-top: 5px solid white;
+            }
+            
+            .footer-decoracion {
+                background: white;
+                color: var(--doramas-pink);
+                padding: 10px 30px;
+                border-radius: 50px;
+                font-weight: bold;
+                display: inline-block;
+                margin-bottom: 2rem;
+                border: 3px solid var(--doramas-pink);
+                font-size: 1.2rem;
+            }
+            
+            .info-personal-card {
+                background: rgba(255,255,255,0.1);
+                padding: 2rem;
+                border-radius: 20px;
+                backdrop-filter: blur(5px);
+                border: 2px solid white;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .info-personal-card img {
+                width: 150px;
+                height: 150px;
+                border-radius: 50%;
+                border: 5px solid white;
+                margin-bottom: 1rem;
+            }
+            
+            .btn-contacto {
+                background: white;
+                color: var(--doramas-pink);
+                padding: 10px 30px;
+                border-radius: 50px;
+                font-weight: bold;
+                border: 2px solid var(--doramas-pink);
+                transition: all 0.3s;
+            }
+            
+            .btn-contacto:hover {
+                background: var(--doramas-pink);
+                color: white;
+                border-color: white;
+            }
+            
+            /* ===== BOTÓN SUBIR ===== */
+            .boton-subir {
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background-color: var(--doramas-pink);
+                color: white;
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 30px;
+                font-weight: bold;
+                border: 4px solid white;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                transition: all 0.3s;
+            }
+            
+            .boton-subir:hover {
+                transform: scale(1.1);
+                background-color: white;
+                color: var(--doramas-pink);
+                border-color: var(--doramas-pink);
+            }
+            
+            /* ===== RESPONSIVE ===== */
+            @media (max-width: 768px) {
+                .masthead-heading {
+                    font-size: 2.5rem;
+                }
+                .masthead {
+                    padding-top: 7rem;
+                    padding-bottom: 5rem;
+                }
+            }
+        </style>
+    </head>
+    
+    <body id="page-top">
+        <!-- Botón flotante -->
+        <a href="#page-top" class="boton-subir">↑</a>
+
+        <!-- ===== NAVEGACIÓN PROFESIONAL ===== -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand" href="#page-top">
+                    <img src="https://static.vecteezy.com/system/resources/previews/024/274/546/non_2x/icon-korean-drama-films-south-korea-elements-icons-in-filled-line-style-good-for-prints-posters-logo-advertisement-infographics-etc-vector.jpg" alt="Logo Doramas" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav text-uppercase ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#doramas">Doramas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#recomendados">Recomendados</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#plataformas">Ver Online</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#actores">Actores</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ===== ENCABEZADO PRINCIPAL CON IMAGEN DE FONDO ===== -->
+        <header class="masthead" id="inicio">
+            <div class="container">
+                <div class="masthead-subheading">¡Bienvenidos al Mundo del Entretenimiento Coreano!</div>
+                <div class="masthead-heading">Los Doramas: Pasión, Romance y Drama</div>
+                <a class="btn btn-light btn-xl text-uppercase" href="#doramas" style="color: rgb(252,37,148); font-weight: bold;">Descubre Más</a>
+            </div>
+        </header>
+
+        <!-- ===== SECCIÓN DESCRIPCIÓN ===== -->
+        <section class="page-section" id="doramas">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase">Descripción del Sitio Web</h2>
+                    <h3 class="section-subheading text-muted">Tu guía definitiva para el entretenimiento coreano</h3>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <article style="background: white; padding: 3rem; border-radius: 20px; border: 4px solid rgb(252,37,148);">
+                            <p style="font-size: 1.2rem; line-height: 1.8;">El propósito de esta página web es ofrecerte recomendaciones sobre series y películas de Corea, para que te diviertas, para que te reconfortes y para que descubras series y películas con historias absolutamente increíbles que rebosan de emoción, romance, drama y diversión!; aquí tienes sugerencias para que te relajes, para que te diviertas y para que mantengas el mejor entretenimiento de Corea.</p>
+                            <p style="font-size: 1.2rem; line-height: 1.8; margin-top: 1.5rem;">En la industria del cine puedes encontrar comedias románticas, dramas, películas de acción, suspenso, fantasía y muchas historias emocionantes que te harán reír, llorar y sorprenderte, ofreciendo entretenimiento para todos los gustos.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DATO CURIOSO DESTACADO ===== -->
+        <section class="page-section bg-light">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <aside style="background: linear-gradient(135deg, rgb(252,37,148), rgb(200,30,120)); color: white; padding: 3rem; border-radius: 30px; border: 5px dashed white; position: relative;">
+                            <div style="position: absolute; top: -15px; right: 30px; background: white; color: rgb(252,37,148); padding: 10px 25px; border-radius: 50px; font-weight: bold; border: 3px solid rgb(252,37,148);"> Dato Curioso</div>
+                            <h3 style="color: white; font-size: 2rem; margin-bottom: 1.5rem;">¿Sabías qué...?</h3>
+                            <p style="font-size: 1.3rem; line-height: 1.8;">En muchos doramas coreanos los actores casi no se besan hasta los últimos capítulos. Esto se hace para crear más emoción, tensión romántica y expectativa entre los espectadores, haciendo que cada escena romántica sea mucho más especial y esperada.</p>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICIOS (TEMAS DEL SITIO) ===== -->
+        <section class="page-section" id="plataformas">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase">Temas del Sitio</h2>
+                    <h3 class="section-subheading text-muted">Explora todo sobre el mundo de los doramas</h3>
+                </div>
+                <div class="row text-center">
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-film"></i></div>
+                            <h4 class="my-3">Doramas Recomendados</h4>
+                            <p class="text-muted">Para principiantes, para llorar, para reír, suspenso, románticos y fantasía.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-tags"></i></div>
+                            <h4 class="my-3">Géneros</h4>
+                            <p class="text-muted">Comedia romántica, drama, fantasía, suspenso, históricos, musicales y juveniles.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-play-circle"></i></div>
+                            <h4 class="my-3">Dónde Ver</h4>
+                            <p class="text-muted">Plataformas gratuitas y de pago con subtítulos en español.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PLATAFORMAS ===== -->
+        <section class="page-section bg-light">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-heading text-uppercase">Plataformas para Ver Doramas</h2>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <div class="vinculos-menu" style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid rgb(252,37,148);">
+                            <div class="row g-3">
+                                <div class="col-md-3 col-sm-6">
+                                    <a href="https://play.google.com/store/apps/details?id=com.asiapp.doramasgo&hl=es_CO" target="_blank" class="btn w-100" style="background: rgb(252,37,148); color: white; padding: 12px;">Doramasia</a>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <a href="https://doramasflix.io/" target="_blank" class="btn w-100" style="background: rgb(252,37,148); color: white; padding: 12px;">Doramasflix</a>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <a href="https://www.netflix.com" target="_blank" class="btn w-100" style="background: rgb(252,37,148); color: white; padding: 12px;">Netflix</a>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <a href="https://www.viki.com" target="_blank" class="btn w-100" style="background: rgb(252,37,148); color: white; padding: 12px;">Viki</a>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <a href="https://www.disneyplus.com" target="_blank" class="btn w-100" style="background: rgb(252,37,148); color: white; padding: 12px;">Disney+</a>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <a href="https://www.amazon.com/Prime-Video/b?node=2676882011" target="_blank" class="btn w-100" style="background: rgb(252,37,148); color: white; padding: 12px;">Prime Video</a>
+                                </div>
+                                <div class="col-md-3 col-sm-6">
+                                    <a href="https://www.youtube.com" target="_blank" class="btn w-100" style="background: rgb(252,37,148); color: white; padding: 12px;">YouTube</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TABLA DE DORAMAS ===== -->
+        <section class="page-section">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-heading text-uppercase">Top Doramas Coreanos</h2>
+                    <h3 class="section-subheading text-muted">Los más recomendados por nuestra comunidad</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-doramas">
+                        <thead>
+                            <tr>
+                                <th>Título del Dorama</th>
+                                <th>Año</th>
+                                <th>Género Principal</th>
+                                <th>Plataformas</th>
+                                <th>Puntuación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Si la vida te da mandarinas</td><td>2025</td><td>Drama / Romance</td><td>Netflix, Doramasia</td><td>5</td></tr>
+                            <tr><td>Big Mouth</td><td>2022</td><td>Suspenso / Crimen</td><td>Disney+, Doramasflix</td><td>5</td></tr>
+                            <tr><td>Lovely Runner</td><td>2024</td><td>Fantasía / Romance</td><td>Viki, Doramasia</td><td>5</td></tr>
+                            <tr><td>La buena mala madre</td><td>2023</td><td>Drama / Familia</td><td>Netflix, Doramasflix</td><td>4</td></tr>
+                            <tr><td>Twinkling Watermelon</td><td>2023</td><td>Fantasía / Musical</td><td>Viki, Doramasia</td><td>5</td></tr>
+                            <tr><td>Cásate con mi esposo</td><td>2024</td><td>Venganza / Romance</td><td>Prime Video, Doramasflix</td><td>5</td></tr>
+                            <tr><td>Aterrizaje de emergencia</td><td>2019</td><td>Comedia romántica</td><td>Netflix, Viki</td><td>4</td></tr>
+                            <tr><td>Goblin</td><td>2016</td><td>Fantasía / Romance</td><td>Viki, Doramasia</td><td>4</td></tr>
+                            <tr><td>Itaewon Class</td><td>2020</td><td>Drama / Venganza</td><td>Netflix, Doramasflix</td><td>5</td></tr>
+                            <tr><td>La Reina de las lágrimas</td><td>2024</td><td>Romance / Drama</td><td>Netflix, Doramasia</td><td>5</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-end text-muted fst-italic mt-3">*Los enlaces llevan a las plataformas oficiales</p>
+            </div>
+        </section>
+
+        <!-- ===== LISTAS DE CONTENIDO ===== -->
+        <section class="page-section bg-light" id="recomendados">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-heading text-uppercase">Recomendaciones</h2>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="lista-moderna">
+                            <h3 style="color: rgb(252,37,148); margin-bottom: 1.5rem;">Doramas Recomendados</h3>
+                            <ul>
+                                <li><strong>Para principiantes:</strong> Lovely Runner, True Beauty</li>
+                                <li><strong>Para llorar:</strong> La buena mala madre, La reina de las lágrimas</li>
+                                <li><strong>Para reir:</strong> Twinkling Watermelon, Lovely Runner</li>
+                                <li><strong>Suspenso:</strong> Big Mouth, Cásate con mi esposo</li>
+                                <li><strong>Románticos:</strong> Aterrizaje de emergencia en tu corazón</li>
+                                <li><strong>Fantasía:</strong> Goblin, Twinkling Watermelon</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="lista-moderna">
+                            <h3 style="color: rgb(252,37,148); margin-bottom: 1.5rem;">Géneros de Doramas</h3>
+                            <ul>
+                                <li>Comedia romántica</li>
+                                <li>Drama / Melodrama</li>
+                                <li>Fantasía</li>
+                                <li>Suspenso / Thriller</li>
+                                <li>Históricos</li>
+                                <li>Musicales</li>
+                                <li>Juveniles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ACTORES FAMOSOS ===== -->
+        <section class="page-section" id="actores">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-heading text-uppercase">Actores y Actrices Famosos</h2>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card text-center">
+                            <i class="fas fa-user fa-3x mb-3" style="color: rgb(252,37,148);"></i>
+                            <h4>Actores</h4>
+                            <p>Lee Jong Suk<br>Hyun Bin<br>Gong Yoo</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card text-center">
+                            <i class="fas fa-user fa-3x mb-3" style="color: rgb(252,37,148);"></i>
+                            <h4>Actrices</h4>
+                            <p>IU<br>Son Ye Jin<br>Kim Go Eun</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="service-card text-center">
+                            <i class="fas fa-heart fa-3x mb-3" style="color: rgb(252,37,148);"></i>
+                            <h4>Parejas con Química</h4>
+                            <p>Hyun Bin & Son Ye Jin<br>Byun Yo Han & Kim Hye Yoon</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MODELO DE CAJA (DEMO) ===== -->
+        <section class="page-section bg-light">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-heading text-uppercase">Modelo de Caja CSS</h2>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="demo-caja" style="background: white; padding: 2rem; border-radius: 20px; border: 4px solid rgb(252,37,148);">
+                            <h3 style="color: rgb(252,37,148);">¿Qué es el modelo de caja?</h3>
+                            <div class="caja-ejemplo" style="background: rgb(255,220,240); margin: 30px; padding: 30px; border: 5px solid rgb(252,37,148); outline: 3px dashed deeppink; outline-offset: 5px;">
+                                <p><strong>Esta es una caja de ejemplo</strong></p>
+                                <p>Margin: espacio externo</p>
+                                <p>Border: borde rosa</p>
+                                <p>Padding: espacio interno</p>
+                                <p>Content: el texto que ves</p>
+                            </div>
+                            <p>El modelo de caja en CSS se compone de: margin (externo), border (borde), padding (interno) y content (contenido).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER CON TU INFORMACIÓN PERSONAL ===== -->
+        <footer id="contacto">
+            <div class="container text-center">
+                <div class="footer-decoracion">Creadora del sitio</div>
+                <div class="info-personal-card">
+                    <img src="https://i.ytimg.com/vi/bXsn3gSC4bg/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA3HEivP_dz-UeYEFNz0AyavV91KA" alt="Foto de Ana Milena Gómez Vargas">
+                    
+                    <h3 style="color: white; margin: 20px 0 10px;">Ana Milena Gómez Vargas</h3>
+                    
+                    <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px; margin: 15px 0;">
+                        <p style="color: white; font-size: 1.2rem; margin-bottom: 10px;">
+                            <i class="fas fa-envelope me-2"></i> <strong>Correo:</strong> Amigova1308@gmail.com
+                        </p>
+                        <p style="color: white; font-size: 1.2rem; margin-bottom: 10px;">
+                            <i class="fas fa-phone me-2"></i> <strong>Teléfono:</strong> 
+                            <a href="tel:+3052330520" style="color: white; text-decoration: underline;">3052330520</a>
+                        </p>
+                        <p style="color: white; font-size: 1.2rem; margin-bottom: 0;">
+                            <i class="fas fa-school me-2"></i> <strong>Institución:</strong> Skolmi
+                        </p>
+                    </div>
+                    
+                  
+                </div>
+                
+            
+            </div>
+        </footer>
+
+       
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
